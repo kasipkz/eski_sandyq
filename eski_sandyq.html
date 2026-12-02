@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2b1a12">
+<title>ЕСКІ САНДЫҚ — Естеліктеріңді сақта</title>
+<style>
+:root{--wood:#2b1a12;--wood2:#4a2d1d;--gold:#d5ad62;--cream:#f4e8d1;--paper:#fff8eb;--ink:#39251a;--muted:#806b57}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#ead9bd;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(43,26,18,.96);color:var(--cream);display:flex;justify-content:space-between;align-items:center;padding:12px clamp(14px,4vw,50px);border-bottom:1px solid #9b7742}
+.brand{font-size:19px;letter-spacing:2px;font-weight:bold;color:var(--gold)}.nav{display:flex;gap:18px;align-items:center}.nav a{color:#f4e8d1;text-decoration:none;font:13px Arial}.nav a:hover{color:var(--gold)}
+.hero{min-height:92vh;background:radial-gradient(ellipse at 50% 100%,#79502f 0,#392318 48%,#1b110d 100%);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px 18px 70px;overflow:hidden;position:relative}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#c59c55;opacity:.22;font-size:90px}.hero:before{left:7%;top:18%}.hero:after{right:8%;bottom:15%}
+.chest-wrap{height:210px;width:min(330px,85vw);display:grid;place-items:end center;margin-bottom:28px;perspective:800px;position:relative}
+.chest{width:280px;height:142px;position:relative;transform-style:preserve-3d;filter:drop-shadow(0 18px 20px #100905)}
+.chest-base{position:absolute;bottom:0;width:100%;height:105px;border:5px solid #9b6b31;border-radius:8px 8px 20px 20px;background:repeating-linear-gradient(0deg,#63391f 0 13px,#744629 14px 18px);box-shadow:inset 0 0 0 4px #3b2115}
+.chest-lid{position:absolute;bottom:91px;left:-5px;width:290px;height:65px;border:5px solid #b48746;border-radius:70% 70% 8px 8px/80% 80% 8px 8px;background:linear-gradient(#956237,#60391f);transform-origin:bottom center;transition:transform 1.4s cubic-bezier(.2,.7,.2,1);box-shadow:inset 0 5px 0 #c39751}
+.chest-lock{position:absolute;z-index:2;bottom:40px;left:calc(50% - 15px);width:30px;height:37px;border:3px solid #e0bd71;border-radius:5px;background:#8a5b2c}
+.chest-lock:after{content:"";position:absolute;width:8px;height:8px;border:2px solid #e0bd71;border-radius:50%;left:8px;top:8px}
+.chest.open .chest-lid{transform:rotateX(125deg) translateY(-8px)}
+.chest-glow{position:absolute;bottom:100px;width:250px;height:85px;background:#ffd98a;filter:blur(35px);opacity:0;transition:opacity 1s}.chest.open+.chest-glow{opacity:.55}
+.eyebrow{color:var(--gold);font:12px Arial;letter-spacing:4px;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,76px);line-height:1.03;margin:8px 0 15px;color:#f7e8c9;text-shadow:0 3px 15px #000}.hero .story{max-width:850px;font-size:clamp(19px,3vw,29px);line-height:1.5;margin:10px auto 18px}.hero .slogan{font-size:18px;color:var(--gold);font-style:italic;margin:4px 0 25px}
+.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#d7b36f,#a87939);color:#2b1a12;padding:14px 24px;border-radius:4px;font-weight:bold;box-shadow:0 5px 15px #140b0660;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:transparent;color:var(--gold);box-shadow:none}.btn.small{padding:9px 14px;font-size:13px}
+.section{padding:70px clamp(15px,4vw,55px);max-width:1300px;margin:auto}.section.dark{max-width:none;background:#332016;color:var(--cream)}.section.dark .inner{max-width:1200px;margin:auto}.section-title{text-align:center;font-size:clamp(30px,4vw,46px);margin:0 0 12px;color:#593a25}.dark .section-title{color:#e8c987}.sub{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 35px;line-height:1.6}.dark .sub{color:#d2b995}
+.story-panel{background:var(--paper);border:1px solid #c6a879;padding:clamp(24px,5vw,55px);max-width:900px;margin:25px auto;text-align:center;box-shadow:0 12px 35px #54371b20;position:relative}.story-panel:before{content:"❧";font-size:32px;color:#a67c42}.story-panel p{font-size:clamp(21px,3vw,30px);line-height:1.55;margin:12px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{background:#fff8eb;border:1px solid #d3bd98;padding:23px 18px;text-align:center;border-radius:5px}.step b{display:block;color:#986d35;font-size:25px;margin-bottom:8px}.step h3{margin:8px 0}.step p{font:14px/1.5 Arial;color:#79644e}
+.template-tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0 28px}.template-tools input{width:min(100%,360px);padding:13px 15px;border:1px solid #b99a6b;background:#fff8eb;border-radius:4px;color:var(--ink)}
+.templates{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.template-card{background:#fff8eb;border:1px solid #c8ad83;box-shadow:0 5px 16px #4b2d1917;cursor:pointer;overflow:hidden;transition:.2s}.template-card:hover{transform:translateY(-4px);box-shadow:0 12px 22px #4b2d1930}.template-art{height:150px;display:grid;place-items:center;position:relative;overflow:hidden}.template-art .symbol{font-size:54px;filter:drop-shadow(0 5px 5px #0002)}.template-art:before,.template-art:after{content:"";position:absolute;border:1px solid currentColor;opacity:.45;border-radius:50%;width:115px;height:115px}.template-art:after{width:145px;height:145px}.template-info{padding:13px}.template-info h3{margin:0 0 5px;font-size:17px}.template-info p{margin:0;color:#8a7258;font:12px Arial}.template-info .count{float:right;color:#a0783d;font:11px Arial}
+.designs{display:none;background:#fff8eb;border:1px solid #c6a879;padding:22px;margin:25px 0}.designs.show{display:block}.design-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.design-card{border:2px solid transparent;padding:8px;background:#f3e6d0;cursor:pointer;text-align:center}.design-card.selected{border-color:#a77a37}.design-swatch{height:120px;display:grid;place-items:center;font-size:38px;margin-bottom:8px;position:relative;overflow:hidden}.design-card strong{font-size:13px}.design-card small{display:block;color:#806b57;font:11px Arial;margin-top:4px}
+.builder{background:#f9efdf;border:1px solid #c6a879;padding:clamp(18px,3vw,30px);margin-top:30px;display:none}.builder.show{display:block}.builder-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.upload-box{border:2px dashed #bd9b66;padding:20px;text-align:center;background:#fff9ef}.upload-box input{max-width:100%;margin:12px 0}.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.photo-item{position:relative;aspect-ratio:1;background:#e6d3b4;overflow:hidden}.photo-item img{width:100%;height:100%;object-fit:cover}.photo-item input{width:100%;font:11px Arial;padding:4px;border:0}.photo-item button{position:absolute;right:3px;top:3px;background:#39251a;color:white;border:0;border-radius:50%;width:22px;height:22px}
+.field{display:block;margin:12px 0;font:13px Arial;color:#6f5942}.field input,.field textarea,.field select{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #c7ad86;background:#fffdf8;color:#39251a;border-radius:3px}.field textarea{min-height:75px;resize:vertical}
+.preview{background:#fffdf8;border:8px double #c2a16b;padding:20px;min-height:220px;text-align:center}.preview h3{font-size:24px}.preview .preview-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.preview-photos img{width:100%;aspect-ratio:1;object-fit:cover}
+.order-panel{background:#342116;color:#f4e8d1;padding:25px;margin-top:25px}.order-panel h3{color:#e5c17b}.order-panel input,.order-panel select{padding:11px;border:1px solid #a17b47;background:#fff8eb;margin:5px 0;width:100%;max-width:360px}
+.footer{text-align:center;padding:35px 15px;background:#1d120d;color:#cbb58f;font:13px Arial}.notice{font:12px Arial;color:#806b57;line-height:1.5}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,150%);background:#2b1a12;color:#f6e6c7;padding:13px 20px;z-index:99;border:1px solid var(--gold);transition:.3s;max-width:90%;text-align:center}.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.templates{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.design-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.nav a:not(:last-child){display:none}.topbar{padding:12px 15px}.brand{font-size:16px}.hero{min-height:88vh}.chest-wrap{transform:scale(.85);margin-bottom:5px}.story-panel{padding:24px 17px}.templates{grid-template-columns:repeat(2,1fr);gap:10px}.template-art{height:115px}.template-art .symbol{font-size:42px}.template-info{padding:10px}.template-info h3{font-size:14px}.steps{grid-template-columns:1fr}.builder-grid{grid-template-columns:1fr}.photo-grid{grid-template-columns:repeat(3,1fr)}.section{padding-top:48px;padding-bottom:48px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand">✧ ЕСКІ САНДЫҚ</div><nav class="nav"><a href="#story">Тарихымыз</a><a href="#how">Қалай жұмыс істейді?</a><a href="#templates">Альбомдар</a><a href="#templates" class="btn small">Альбом жасау</a></nav></header>
+
+<main>
+<section class="hero">
+  <div class="chest-wrap"><div class="chest" id="chest"><div class="chest-lid"></div><div class="chest-base"></div><div class="chest-lock"></div></div><div class="chest-glow"></div></div>
+  <div class="eyebrow">Уақыт өтеді. Естелік қалады.</div>
+  <h1>ЕСКІ САНДЫҚ</h1>
+  <p class="story">Бір күні қартайғанда, ескі сандығыңды ашып, ескі альбомыңды қолыңа аласың. Сол кезде бүгінгі күнің — ең үлкен бақытың болады. Сол күнді бүгіннен сақта.</p>
+  <p class="slogan">«Бүгінгі жаңа альбомың — ертеңгі ескі сандығыңдағы ең қымбат қазынаң!»</p>
+  <button class="btn" onclick="document.querySelector('#templates').scrollIntoView({behavior:'smooth'})">✧ Өз альбомыңды бастау</button>
+  <div style="margin-top:17px;color:#cdb78e;font:13px Arial">Бүгін түсір — ертең еске ал!</div>
+</section>
+
+<section class="section" id="story">
+ <h2 class="section-title">Бүгінгі сәт — ертеңгі естелік</h2>
+ <p class="sub">Телефонда мыңдаған сурет бар. Бірақ ең қымбат сәттер экранның ішінде қалып қоймасын.</p>
+ <div class="story-panel"><p>Жас күніңде жаңа альбом сатып алып, суреттеріңді ұқыптап сақтайсың. Жылдар өтеді — 20, 30, 50 жыл...</p><p>Бір күні сол альбомды ескі сандықтан алып, жастығыңды, үйлену тойыңды, ата-анаңды, балаларыңды еске аласың. Бір суретке күлесің, бір суретке көзіңе жас аласың.</p><p><strong>Бүгінгі жаңа альбом — ертеңгі ескі сандықтағы ең қымбат қазына.</strong></p></div>
+</section>
+
+<section class="section dark" id="how"><div class="inner">
+ <h2 class="section-title">Естелігіңді сақтау — оңай</h2><p class="sub">Өзіңе жақын үлгіні таңда. Қалғанын бірге жасаймыз.</p>
+ <div class="steps">
+  <div class="step"><b>01</b><h3>Сандықты аш</h3><p>Өзіңе арналған альбом жасауға кіріс.</p></div>
+  <div class="step"><b>02</b><h3>Үлгі таңда</h3><p>20 тақырыптың ішінен өз оқиғаңа сай альбом тап.</p></div>
+  <div class="step"><b>03</b><h3>Суреттерді жүкте</h3><p>Телефоннан 20–30 сүйікті суретіңді таңда.</p></div>
+  <div class="step"><b>04</b><h3>Естелік сөз қос</h3><p>Әр суреттің астына күнін, атын, оқиғасын жаз.</p></div>
+  <div class="step"><b>05</b><h3>Онлайн бөліс</h3><p>Отбасыңа жіберетін альбом сілтемесін дайында.</p></div>
+  <div class="step"><b>06</b><h3>Қағаз альбомға тапсырыс бер</h3><p>Нағыз кітап болып басылып, үйіңе жеткізіледі.</p></div>
+ </div>
+</div></section>
+
+<section class="section" id="templates">
+ <h2 class="section-title">Өз тарихыңа лайық альбом таңда</h2>
+ <p class="sub">20 ерекше тақырып. Әрқайсысында мағынасына сай 4 бөлек дизайн — барлығы 80 нұсқа.</p>
+ <div class="template-tools"><input id="search" placeholder="Альбом іздеу... (мысалы: той, бала, саяхат)" oninput="renderTemplates()"></div>
+ <div class="templates" id="templateList"></div>
+ <div class="designs" id="designs"><h2 id="designTitle">Дизайн таңда</h2><p class="notice">Тақырыптың мағынасы сақталады, тек безендіру стилі өзгереді.</p><div class="design-grid" id="designGrid"></div></div>
+ <div class="builder" id="builder">
+  <h2 id="builderTitle">Альбомыңды құрастыр</h2>
+  <p class="notice">20–30 сурет жүктеуге болады. Суреттер осы браузерде алдын ала көрсетіледі.</p>
+  <div class="builder-grid">
+   <div>
+    <div class="upload-box"><strong>📷 Телефоннан суреттерді таңда</strong><br><input type="file" id="photos" accept="image/*" multiple><div class="notice">Көп суретті бірден таңдауға болады. Жеке файлдар осы беттің ішінде ғана өңделеді.</div></div>
+    <div class="photo-grid" id="photoGrid"></div>
+   </div>
+   <div>
+    <label class="field">Альбом атауы<input id="albumName" placeholder="Мысалы: Аминаның алғашқы жылы"></label>
+    <label class="field">Арнау сөзі<textarea id="dedication" placeholder="Бұл альбом кімге немесе қандай оқиғаға арналған?"></textarea></label>
+    <div class="preview" id="preview"><div style="font-size:32px">✧</div><h3>Менің естеліктерім</h3><p>Ең қымбат сәттер осында сақталады.</p><div class="preview-photos" id="previewPhotos"></div></div>
+    <button class="btn" onclick="makeOnlineAlbum()">Онлайн альбомды дайындау</button>
+   </div>
+  </div>
+  <div class="order-panel" id="orderPanel" style="display:none"><h3>✧ Альбом дайын — естелігіңді бөліс!</h3><p>Бұл — осы браузердегі демонстрациялық алдын ала қарау. Нақты онлайн сілтеме мен баспаға тапсырыс қабылдау үшін сервер, сақтау орны және төлем жүйесін қосу қажет.</p><input id="shareLink" readonly><button class="btn small" onclick="copyLink()">Сілтемені көшіру</button><hr style="border-color:#725334;margin:22px 0"><h3>Қағаз альбомға тапсырыс</h3><label>Аты-жөніңіз<br><input id="customer" placeholder="Аты-жөніңіз"></label><label>Телефон нөмірі<br><input id="phone" placeholder="+7 7XX XXX XX XX"></label><label>Жеткізу мекенжайы<br><input id="address" placeholder="Қала, көше, үй"></label><br><button class="btn" onclick="sendOrder()">Баспаға тапсырыс сұрау</button><p class="notice" style="color:#d4c09e">Ескерту: бұл демо нұсқада тапсырыс серверге жіберілмейді. Байланыс/төлем интеграциясы кейін қосылады.</p></div>
+ </div>
+</section>
+</main>
+<footer class="footer">✧ ЕСКІ САНДЫҚ ✧<br><br>Бүгін түсір — ертең еске ал!<br><span style="opacity:.65">Әр адамның өмірі — сақтауға тұрарлық бір тарих.</span></footer>
+<div class="toast" id="toast"></div>
+<script>
+const templates=[
+ {name:"Бала — алғашқы жыл",sub:"Сәбидің алғашқы қадамдары",icon:"🧸",colors:["#dff0f4","#fff1c9","#dce9ff"],accent:"#78aebd",designs:["Ақ мамық","Көгілдір аспан","Күншуақ","Ойыншықтар әлемі"],desc:"Нәзік, таза, жұмсақ түстер; бұлт, жұлдыз және ойыншық өрнектері."},
+ {name:"Той альбомы",sub:"Махаббат пен қуаныш күні",icon:"💍",colors:["#fff7e9","#f4e2dc","#fff"],accent:"#c49a55",designs:["Ақ алтын","Гүлді махаббат","Салтанатты классика","Жарық мереке"],desc:"Ақ пен алтын, гүлдер, нәзік өрнек және салтанатты әріптер."},
+ {name:"Құдалық / Сырға салу",sub:"Екі әулеттің жарастығы",icon:"💐",colors:["#f7e3d9","#f5edda","#ead9ec"],accent:"#b77b70",designs:["Қызғылт дәстүр","Алтын шашу","Гүл шуағы","Әулет салтанаты"],desc:"Жылы қызғылт, алтын, гүл және қазақы ою үйлесімі."},
+ {name:"Отбасы — демалыс",sub:"Бірге өткізген бақытты күндер",icon:"🏡",colors:["#e6efdc","#f5e5c7","#dce9e5"],accent:"#78956a",designs:["Жылы шаңырақ","Жазғы бақ","Отбасылық жылулық","Табиғат құшағы"],desc:"Жасыл, беж, табиғи текстуралар мен шаңырақ бейнесі."},
+ {name:"Тұсау кесер",sub:"Алғашқы қадам, ақ жол",icon:"🧵",colors:["#f7d8d0","#f2dfaa","#f6e7d2"],accent:"#b64e3e",designs:["Ала жіп","Қызыл салтанат","Алтын қадам","Қазақы өрнек"],desc:"Қызыл мен алтын, ала жіп, ұлттық ою және алғашқы қадам белгісі."},
+ {name:"Сүндет той",sub:"Ер баланың қуанышты тойы",icon:"🌙",colors:["#dce8f3","#f1dfb9","#d8e7e4"],accent:"#54799a",designs:["Көк аспан","Алтын ай","Батыр ұлан","Шаттық күні"],desc:"Көк, алтын, ай-жұлдыз және батырлық нақыш."},
+ {name:"Бесік той",sub:"Нәрестеге ақ тілек",icon:"🪁",colors:["#f4e2c9","#dceaf0","#f1e5d7"],accent:"#a77d54",designs:["Ақ бесік","Бесік жыры","Күміс ай","Мамықтай жұмсақ"],desc:"Жұмсақ беж, ақ және көгілдір; бесік пен бесік жырының тыныштығы."},
+ {name:"Мектеп бітіру",sub:"Арманға бастар соңғы қоңырау",icon:"🎓",colors:["#dce8f7","#f6e5a9","#e8edf4"],accent:"#5279a5",designs:["Арман жолы","Алтын қоңырау","Көк дәптер","Жаңа белес"],desc:"Көк пен сары, кітап, қоңырау және жарқын болашақ."},
+ {name:"Университет бітіру",sub:"Білім мен үлкен белес",icon:"📚",colors:["#e4e9f5","#e8d8bd","#dce8e4"],accent:"#596d99",designs:["Диплом күні","Білім шуағы","Көк академия","Жаңа мүмкіндік"],desc:"Академиялық көк, алтын реңк, диплом және кітап бейнелері."},
+ {name:"Туған күн",sub:"Өмірдің ерекше күні",icon:"🎂",colors:["#f7dce1","#f8e7bf","#dcebf0"],accent:"#c57d89",designs:["Шаттық шашуы","Тәтті күн","Алтын жұлдыз","Гүл мерекесі"],desc:"Көңілді ашық түстер, шарлар, торт және жұлдыздар."},
+ {name:"Саяхат",sub:"Жол, еркіндік, жаңа мекен",icon:"🧭",colors:["#dcebf0","#dce8d9","#e9e2c9"],accent:"#4c8790",designs:["Көкжиек","Жасыл соқпақ","Карта ізі","Шексіз жол"],desc:"Көк пен жасыл, карта, бағыт сызықтары және жол белгілері."},
+ {name:"Ауылдағы жаз",sub:"Балалық шақтың бал дәмі",icon:"🌻",colors:["#f5e4b9","#e5edcf","#ead8b8"],accent:"#a18b45",designs:["Сары дала","Жусан иісі","Ауыл кеші","Күнге толы жаз"],desc:"Сары дала, жасыл шөп, ағаш үй және жазғы күн жылуы."},
+ {name:"Жаңа үй",sub:"Жаңа шаңырақ, жаңа өмір",icon:"🏠",colors:["#eee2cf","#dce7e2","#f2e8d7"],accent:"#9b7954",designs:["Шаңырақ","Алтын кілт","Жаңа мекен","Берекелі үй"],desc:"Жылы ағаш, беж, шаңырақ пен үй кілтінің нышаны."},
+ {name:"Менің дүкенім",sub:"Кәсіп пен еңбектің тарихы",icon:"🛍️",colors:["#e9e1d3","#d9e6e2","#f0dfc8"],accent:"#9a7548",designs:["Кәсіп классикасы","Сауда стилі","Шебер қолтаңба","Бренд тарихы"],desc:"Ұқыпты заманауи композиция, өнімге орын және іскерлік реңк."},
+ {name:"Менің жұмысым",sub:"Жетістіктер мен портфолио",icon:"✒️",colors:["#e2e7ed","#e8dfd2","#dce7e3"],accent:"#607486",designs:["Минимал","Шебер портфолио","Кәсіби жол","Жеке қолтаңба"],desc:"Таза тор, ұстамды түстер, жұмыс үлгілеріне назар."},
+ {name:"Спорттық жетістіктер",sub:"Жеңіс пен табандылық",icon:"🏆",colors:["#e4e8f2","#f4dfac","#e4e9dc"],accent:"#b18a3f",designs:["Чемпион","Жеңіс жолы","Алтын медаль","Команда рухы"],desc:"Қанық көк, алтын, қозғалыс сызықтары мен медальдар."},
+ {name:"Ата-әжемді еске алу",sub:"Жүректе қалған асыл жандар",icon:"🕯️",colors:["#d9d1c5","#e6dfd4","#c9c5bd"],accent:"#887967",designs:["Мәңгілік сағыныш","Шырақ жарығы","Ақ бата","Жылы естелік"],desc:"Қоңыр мен сұрдың сабырлы реңкі, шам жарығы, аз ғана ою."},
+ {name:"Әкем / Анам туралы",sub:"Өмір сыйлаған асыл жан",icon:"🤎",colors:["#e9dfd1","#d8d4c8","#f0e5d2"],accent:"#9b795d",designs:["Әке өнегесі","Ана алақаны","Ақ тілек","Өмір мектебі"],desc:"Жылы қоңыр, жұмсақ жарық, сабырлы әрі құрметті безендіру."},
+ {name:"Махаббат тарихы",sub:"Екеуіңнің ортақ жолдарың",icon:"❤️",colors:["#f2d9d7","#f5e5d7","#eadced"],accent:"#b76f73",designs:["Алғашқы кездесу","Қызыл раушан","Екеуміздің әлем","Мәңгілік сезім"],desc:"Қызыл, раушан, нәзік сызықтар мен романтикалық жарық."},
+ {name:"Достық альбомы",sub:"Бірге күлген күндер",icon:"🤝",colors:["#e3ebd9","#f2e4c8","#dce9ed"],accent:"#7c9b77",designs:["Бірге өскенбіз","Достар шеңбері","Көңілді сәттер","Ортақ естелік"],desc:"Жарқын, еркін, жылы түстер; көңілді жапсырмалар мен фотоколлаж."}
+];
+let selectedTemplate=null,selectedDesign=0,uploaded=[];
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2800)}
+function renderTemplates(){const q=document.getElementById('search').value.toLowerCase();const box=document.getElementById('templateList');box.innerHTML='';templates.forEach((t,i)=>{if(!(t.name+' '+t.sub).toLowerCase().includes(q))return;const card=document.createElement('div');card.className='template-card';card.innerHTML=`<div class="template-art" style="background:linear-gradient(135deg,${t.colors[0]},${t.colors[1]});color:${t.accent}"><span class="symbol">${t.icon}</span></div><div class="template-info"><span class="count">4 дизайн</span><h3>${i+1}. ${t.name}</h3><p>${t.sub}</p></div>`;card.onclick=()=>chooseTemplate(i);box.appendChild(card)})}
+function chooseTemplate(i){selectedTemplate=i;selectedDesign=0;const t=templates[i];document.getElementById('designTitle').textContent=t.name+' — дизайн таңда';const grid=document.getElementById('designGrid');grid.innerHTML='';t.designs.forEach((d,j)=>{const c=document.createElement('div');c.className='design-card'+(j===0?' selected':'');c.innerHTML=`<div class="design-swatch" style="background:linear-gradient(135deg,${t.colors[j%t.colors.length]},${t.colors[(j+1)%t.colors.length]});color:${t.accent}"><span>${t.icon}</span><span style="position:absolute;inset:9px;border:1px solid currentColor;opacity:.4"></span></div><strong>${d}</strong><small>${t.desc}</small>`;c.onclick=()=>{selectedDesign=j;document.querySelectorAll('.design-card').forEach(x=>x.classList.remove('selected'));c.classList.add('selected');applyPreview()};grid.appendChild(c)});document.getElementById('designs').classList.add('show');document.getElementById('builder').classList.remove('show');document.getElementById('designs').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('builderTitle').textContent=t.name+' · '+t.designs[0];}
+function applyPreview(){const t=templates[selectedTemplate];document.getElementById('builderTitle').textContent=t.name+' · '+t.designs[selectedDesign];const p=document.getElementById('preview');p.style.borderColor=t.accent;p.style.background=t.colors[selectedDesign%t.colors.length];p.querySelector('h3').style.color=t.accent; }
+document.getElementById('designGrid').addEventListener('click',()=>{});
+document.getElementById('designs').addEventListener('click',e=>{if(e.target.closest('.design-card')){document.getElementById('builder').classList.add('show');applyPreview();document.getElementById('builder').scrollIntoView({behavior:'smooth',block:'start'})}});
+document.getElementById('photos').addEventListener('change',e=>{const files=[...e.target.files].slice(0,30);uploaded=[];files.forEach(f=>{if(!f.type.startsWith('image/'))return;const r=new FileReader();r.onload=ev=>{uploaded.push({src:ev.target.result,caption:''});renderPhotos()};r.readAsDataURL(f)});if(e.target.files.length>30)toast('Алғашқы 30 сурет қана таңдалды.')});
+function renderPhotos(){const g=document.getElementById('photoGrid'),p=document.getElementById('previewPhotos');g.innerHTML='';p.innerHTML='';uploaded.forEach((x,i)=>{const d=document.createElement('div');d.className='photo-item';d.innerHTML=`<img src="${x.src}"><button title="Өшіру">×</button><input placeholder="Суретке жазу..." aria-label="Сурет сипаттамасы">`;d.querySelector('button').onclick=()=>{uploaded.splice(i,1);renderPhotos()};d.querySelector('input').value=x.caption;d.querySelector('input').oninput=ev=>uploaded[i].caption=ev.target.value;g.appendChild(d);if(i<9){const im=document.createElement('img');im.src=x.src;p.appendChild(im)}});document.getElementById('preview').querySelector('p').textContent=document.getElementById('dedication').value||'Ең қымбат сәттер осында сақталады.';document.getElementById('preview').querySelector('h3').textContent=document.getElementById('albumName').value||'Менің естеліктерім'}
+['albumName','dedication'].forEach(id=>document.getElementById(id).addEventListener('input',renderPhotos));
+function makeOnlineAlbum(){if(selectedTemplate===null){toast('Алдымен альбом тақырыбын таңдаңыз.');return}if(uploaded.length===0){toast('Кемінде бір сурет жүктеңіз.');return}renderPhotos();document.getElementById('orderPanel').style.display='block';const demo=location.href.split('#')[0]+'#album-demo-'+Date.now().toString(36);document.getElementById('shareLink').value=demo;toast('Алдын ала альбом дайындалды!');document.getElementById('orderPanel').scrollIntoView({behavior:'smooth'})}
+function copyLink(){const el=document.getElementById('shareLink');el.select();el.setSelectionRange(0,99999);if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(el.value).then(()=>toast('Демо сілтеме көшірілді.'));else{document.execCommand('copy');toast('Демо сілтеме көшірілді.')}} 
+function sendOrder(){const name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim(),address=document.getElementById('address').value.trim();if(!name||!phone||!address){toast('Аты-жөніңізді, телефон мен мекенжайды толтырыңыз.');return}toast('Бұл демо нұсқа: тапсырыс жіберілмеді. Сайтқа сервер қосу қажет.')}
+setTimeout(()=>document.getElementById('chest').classList.add('open'),650);
+renderTemplates();
+</script>
+</body>
+</html>
